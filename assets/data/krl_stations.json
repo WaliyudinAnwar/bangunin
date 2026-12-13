@@ -1,0 +1,8 @@
+{
+  "source": "Sementara: 2 stasiun yang koordinatnya sudah dicek dari Wikipedia. Daftar lengkap dibuat dari OpenStreetMap (ODbL) dengan tool/fetch_krl_stations.dart.",
+  "attribution": "© kontributor OpenStreetMap",
+  "stations": [
+    {"name": "Jatinegara", "lines": ["Bogor", "Cikarang"], "lat": -6.21500, "lng": 106.87028},
+    {"name": "Manggarai", "lines": ["Bogor", "Cikarang"], "lat": -6.20990, "lng": 106.85020}
+  ]
+}

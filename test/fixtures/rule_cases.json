@@ -1,0 +1,23 @@
+{
+  "_doc": "Kasus uji aturan pemicu, dipakai bersama oleh tes Dart, Swift, dan Kotlin. Waktu lokal tanpa zona. 2026-12-14 adalah Senin.",
+  "base": {"enabled": true, "mode": "enter", "daysMask": 127, "timeStartMin": null, "timeEndMin": null, "repeat": "once", "cooldownMin": 1440, "lastFiredAt": null},
+  "cases": [
+    {"name": "bunyi saat aktif sepanjang hari", "trigger": {}, "event": "enterAlarm", "now": "2026-12-14T17:42:00", "expect": "fire"},
+    {"name": "nonaktif", "trigger": {"enabled": false}, "event": "enterAlarm", "now": "2026-12-14T17:42:00", "expect": "skip:disabled"},
+    {"name": "Sen-Jum, hari Minggu dilewati", "trigger": {"daysMask": 31}, "event": "enterAlarm", "now": "2026-12-13T15:10:00", "expect": "skip:outsideDays"},
+    {"name": "Sen-Jum, hari Senin bunyi", "trigger": {"daysMask": 31}, "event": "enterAlarm", "now": "2026-12-14T08:00:00", "expect": "fire"},
+    {"name": "di dalam jam aktif", "trigger": {"timeStartMin": 960, "timeEndMin": 1200}, "event": "enterAlarm", "now": "2026-12-14T17:42:00", "expect": "fire"},
+    {"name": "tepat di jam selesai = di luar", "trigger": {"timeStartMin": 960, "timeEndMin": 1200}, "event": "enterAlarm", "now": "2026-12-14T20:00:00", "expect": "skip:outsideHours"},
+    {"name": "sebelum jam mulai", "trigger": {"timeStartMin": 360, "timeEndMin": 540}, "event": "enterAlarm", "now": "2026-12-14T09:32:00", "expect": "skip:outsideHours"},
+    {"name": "lewat tengah malam, sebelum 00.00", "trigger": {"timeStartMin": 1320, "timeEndMin": 120}, "event": "enterAlarm", "now": "2026-12-14T23:30:00", "expect": "fire"},
+    {"name": "lewat tengah malam, sesudah 00.00", "trigger": {"timeStartMin": 1320, "timeEndMin": 120}, "event": "enterAlarm", "now": "2026-12-15T01:30:00", "expect": "fire"},
+    {"name": "lewat tengah malam memakai hari mulai: Sabtu 01.00 milik jendela Jumat", "trigger": {"daysMask": 31, "timeStartMin": 1320, "timeEndMin": 120}, "event": "enterAlarm", "now": "2026-12-19T01:00:00", "expect": "fire"},
+    {"name": "lewat tengah malam: Senin 01.00 milik jendela Minggu (tidak aktif)", "trigger": {"daysMask": 31, "timeStartMin": 1320, "timeEndMin": 120}, "event": "enterAlarm", "now": "2026-12-14T01:00:00", "expect": "skip:outsideDays"},
+    {"name": "sekali jalan sudah pernah bunyi", "trigger": {"lastFiredAt": "2026-12-14T07:51:00"}, "event": "enterAlarm", "now": "2026-12-14T17:42:00", "expect": "skip:alreadyFired"},
+    {"name": "berulang, masih dalam jeda", "trigger": {"repeat": "repeat", "cooldownMin": 60, "lastFiredAt": "2026-12-14T17:00:00"}, "event": "enterAlarm", "now": "2026-12-14T17:42:00", "expect": "skip:cooldown"},
+    {"name": "berulang, jeda sudah lewat", "trigger": {"repeat": "repeat", "cooldownMin": 60, "lastFiredAt": "2026-12-14T16:00:00"}, "event": "enterAlarm", "now": "2026-12-14T17:42:00", "expect": "fire"},
+    {"name": "peringatan awal pada mode bertahap", "trigger": {"mode": "staged"}, "event": "enterWarn", "now": "2026-12-14T17:40:00", "expect": "warn"},
+    {"name": "peringatan awal pada mode masuk radius diabaikan", "trigger": {}, "event": "enterWarn", "now": "2026-12-14T17:40:00", "expect": "skip:notStaged"},
+    {"name": "peringatan awal tidak terhalang jeda", "trigger": {"mode": "staged", "repeat": "repeat", "lastFiredAt": "2026-12-14T17:00:00"}, "event": "enterWarn", "now": "2026-12-14T17:40:00", "expect": "warn"}
+  ]
+}
