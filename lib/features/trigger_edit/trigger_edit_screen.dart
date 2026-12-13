@@ -7,6 +7,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../analytics/analytics.dart';
 import '../../app/providers.dart';
 import '../../core/format.dart';
 import '../../core/theme.dart';
@@ -43,6 +44,7 @@ class _TriggerEditScreenState extends ConsumerState<TriggerEditScreen> {
   late final TextEditingController _radiusText;
   final _map = MapController();
   DistanceUnit _unit = DistanceUnit.km;
+  bool _radiusTyped = false;
   bool _radiusTextValid = true;
 
   bool get _isNew => widget.existing == null;
@@ -91,6 +93,7 @@ class _TriggerEditScreenState extends ConsumerState<TriggerEditScreen> {
       setState(() => _radiusTextValid = false);
       return;
     }
+    _radiusTyped = true;
     _setRadius(m, fromText: true);
   }
 
@@ -142,6 +145,7 @@ class _TriggerEditScreenState extends ConsumerState<TriggerEditScreen> {
 
   Future<void> _testAlarm() async {
     final ok = await ref.read(nativeBridgeProvider).testAlarm(triggerId: _t.id, seconds: 5);
+    ref.read(analyticsProvider).track(AnalyticsEvent.testAlarmUsed).ignore();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(ok
@@ -158,7 +162,23 @@ class _TriggerEditScreenState extends ConsumerState<TriggerEditScreen> {
     }
     final d = _dest!;
     final t = _t.copyWith(name: _name.text.trim(), placeName: d.name, lat: d.lat, lng: d.lng);
+    final isNew = await ref.read(triggerRepositoryProvider).byId(t.id) == null;
     await ref.read(triggerRepositoryProvider).save(t, placeSource: d.source, placeSourceUrl: d.sourceUrl);
+    final a = ref.read(analyticsProvider);
+    final bucket = radiusBucket(t.radiusM);
+    if (isNew) {
+      a.track(AnalyticsEvent.triggerCreated, {
+        'radius_bucket': bucket,
+        'mode': t.mode.name,
+        'repeat': t.repeat.name,
+        'dest_source': d.source,
+        'days_kind': t.daysMask == Days.everyDay ? 'every_day' : t.daysMask == Days.monFri ? 'weekdays' : 'custom',
+        'all_day': t.timeStartMin == null,
+      }).ignore();
+    } else {
+      a.track(AnalyticsEvent.triggerEdited, {'radius_bucket': bucket, 'mode': t.mode.name, 'repeat': t.repeat.name}).ignore();
+    }
+    if (_radiusTyped) a.track(AnalyticsEvent.radiusTypedManually, {'radius_bucket': bucket, 'unit': _unit.name}).ignore();
     if (mounted) Navigator.of(context).pop();
   }
 
@@ -176,6 +196,7 @@ class _TriggerEditScreenState extends ConsumerState<TriggerEditScreen> {
     );
     if (ok != true) return;
     await ref.read(triggerRepositoryProvider).delete(_t.id);
+    ref.read(analyticsProvider).track(AnalyticsEvent.triggerDeleted).ignore();
     if (mounted) Navigator.of(context).pop();
   }
 

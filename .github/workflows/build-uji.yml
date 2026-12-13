@@ -1,0 +1,77 @@
+name: Build uji (Android + iOS)
+
+# Membuat file instal untuk uji coba di HP:
+# - Android: APK (rilis, ditandatangani kunci debug) siap dipasang langsung.
+# - iOS: IPA tanpa tanda tangan, dipasang lewat Sideloadly/AltStore dengan Apple ID gratis.
+# Firebase Analytics aktif bila secrets GOOGLE_SERVICES_JSON dan GOOGLE_SERVICE_INFO_PLIST diisi.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - name: Konfigurasi Firebase (opsional)
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > google-services.json
+            dart run tool/firebase_android_res.dart google-services.json android/app/src/main/res/values/firebase.xml
+            echo "FIREBASE=aktif" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Secret GOOGLE_SERVICES_JSON belum diisi; analytics tidak aktif di APK ini."
+          fi
+      - run: flutter build apk --release --dart-define=ANALYTICS_TEST_BUILD=true
+      - name: Tes unit Kotlin (aturan pemicu, fixture bersama)
+        working-directory: android
+        run: ./gradlew :app:testDebugUnitTest
+      - run: cp build/app/outputs/flutter-apk/app-release.apk bangunin-uji.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bangunin-android-apk
+          path: bangunin-uji.apk
+          retention-days: 30
+
+  ios:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: flutter build ios --release --no-codesign --dart-define=ANALYTICS_TEST_BUILD=true
+      - name: Konfigurasi Firebase (opsional) dan paket IPA
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: |
+          APP=build/ios/iphoneos/Runner.app
+          if [ -n "$GOOGLE_SERVICE_INFO_PLIST" ]; then
+            printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" > "$APP/GoogleService-Info.plist"
+          else
+            echo "::warning::Secret GOOGLE_SERVICE_INFO_PLIST belum diisi; analytics tidak aktif di IPA ini."
+          fi
+          mkdir -p Payload && cp -R "$APP" Payload/
+          zip -qry bangunin-uji-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bangunin-ios-ipa
+          path: bangunin-uji-unsigned.ipa
+          retention-days: 30

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../analytics/analytics.dart';
 import '../../app/providers.dart';
 import '../../core/format.dart';
 import '../../core/theme.dart';
@@ -92,7 +93,10 @@ class _TriggerCard extends ConsumerWidget {
                   ),
                   Switch(
                     value: on,
-                    onChanged: (v) => ref.read(triggerRepositoryProvider).setEnabled(t.id, v),
+                    onChanged: (v) {
+                      ref.read(triggerRepositoryProvider).setEnabled(t.id, v);
+                      ref.read(analyticsProvider).track(AnalyticsEvent.triggerToggled, {'enabled': v}).ignore();
+                    },
                   ),
                 ],
               ),

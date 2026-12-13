@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Konfigurasi Firebase disuntik dari GitHub Secrets saat build, tidak dikomit
+google-services.json
+GoogleService-Info.plist
+android/app/src/main/res/values/firebase.xml
