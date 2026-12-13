@@ -49,4 +49,13 @@ void main() {
     await repo.delete('a');
     expect(await repo.byId('a'), isNull);
   });
+
+  test('setiap simpan, ubah status, dan hapus memicu sinkron geofence', () async {
+    var calls = 0;
+    final r = TriggerRepository(db, nativeDir: () async => dir, onExported: () async => calls++);
+    await r.save(jng);
+    await r.setEnabled('a', false);
+    await r.delete('a');
+    expect(calls, 3);
+  });
 }

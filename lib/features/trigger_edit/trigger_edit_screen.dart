@@ -140,6 +140,16 @@ class _TriggerEditScreenState extends ConsumerState<TriggerEditScreen> {
     return null;
   }
 
+  Future<void> _testAlarm() async {
+    final ok = await ref.read(nativeBridgeProvider).testAlarm(triggerId: _t.id, seconds: 5);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(ok
+          ? 'Alarm uji berbunyi dalam 5 detik. Kunci layar untuk melihat tampilan layar penuh.'
+          : 'Uji alarm belum tersedia di perangkat ini.'),
+    ));
+  }
+
   Future<void> _save() async {
     final error = _validate();
     if (error != null) {
@@ -347,9 +357,7 @@ class _TriggerEditScreenState extends ConsumerState<TriggerEditScreen> {
                   children: [
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Uji alarm aktif setelah modul alarm native terpasang (Milestone 1, tahap berikutnya).')),
-                        ),
+                        onPressed: _testAlarm,
                         child: const Text('Uji alarm'),
                       ),
                     ),

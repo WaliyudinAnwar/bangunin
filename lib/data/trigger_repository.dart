@@ -11,11 +11,14 @@ import 'database.dart';
 /// Satu-satunya jalan untuk mengubah pemicu. Setiap perubahan juga menulis ulang triggers.json
 /// (hanya pemicu aktif) yang dibaca modul native saat geofence menyala.
 class TriggerRepository {
-  TriggerRepository(this._db, {Future<Directory> Function()? nativeDir})
+  TriggerRepository(this._db, {Future<Directory> Function()? nativeDir, this.onExported})
       : _nativeDir = nativeDir ?? getApplicationSupportDirectory;
 
   final AppDatabase _db;
   final Future<Directory> Function() _nativeDir;
+
+  /// Dipanggil setelah triggers.json ditulis ulang, mis. untuk mendaftarkan ulang geofence.
+  final Future<void> Function()? onExported;
 
   Stream<List<Trigger>> watchAll() {
     final q = _db.select(_db.triggerRows)..orderBy([(t) => OrderingTerm.asc(t.createdAt)]);
@@ -80,7 +83,9 @@ class TriggerRepository {
     final file = File(p.join(dir.path, 'triggers.json'));
     final tmp = File('${file.path}.tmp');
     await tmp.writeAsString(body, flush: true);
-    return tmp.rename(file.path);
+    final out = await tmp.rename(file.path);
+    await onExported?.call();
+    return out;
   }
 
   Future<DateTime?> _createdAt(String id) async {
