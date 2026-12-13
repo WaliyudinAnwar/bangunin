@@ -22,3 +22,9 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+// Lint bawaan build rilis crash saat menganalisis plugin firebase_core (bug lint, NoSuchMethodError
+// di JavaDocParser). Lint tetap bisa dijalankan manual; build uji tidak bergantung padanya.
+subprojects {
+    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }
+}
