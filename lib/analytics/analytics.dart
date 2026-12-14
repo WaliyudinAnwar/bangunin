@@ -22,6 +22,7 @@ enum AnalyticsEvent {
   alarmSkipped({'reason'}),
   testAlarmUsed({}),
   readinessIssue({'item'}),
+  placeSearchPicked({'kind'}),
   destinationLinkFailed({'provider'});
 
   const AnalyticsEvent(this.allowedParams);
