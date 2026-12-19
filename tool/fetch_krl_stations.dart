@@ -21,15 +21,21 @@ node["railway"="station"]["station"!~"subway|light_rail|monorail"]($_bbox);
 out body;
 ''';
 
-const _knownLines = ['Bogor', 'Cikarang', 'Rangkasbitung', 'Tangerang', 'Tanjung Priok', 'Merak'];
+const _knownLines = ['Bogor', 'Cikarang', 'Rangkasbitung', 'Tangerang', 'Tanjung Priok', 'Merak', 'Walahar', 'Jatiluhur'];
 
+/// Nama jalur dari relasi OSM. Bagian sebelum ":" (mis. "Commuter Line Merak") diutamakan
+/// daripada rute "dari → ke" agar Merak → Rangkasbitung tidak tercatat sebagai jalur Rangkasbitung.
 String? _lineOf(Map<String, dynamic> tags) {
-  final name = '${tags['name'] ?? ''} ${tags['ref'] ?? ''} ${tags['from'] ?? ''} ${tags['to'] ?? ''}';
+  final full = '${tags['name'] ?? ''} ${tags['ref'] ?? ''}'.replaceAll('Priuk', 'Priok');
+  if (full.contains('Soekarno') || full.contains('Bandara')) return null; // kereta bandara, bukan KRL
+  final prefix = full.split(':').first;
   for (final l in _knownLines) {
-    if (name.contains(l)) return l;
+    if (prefix.contains(l)) return l;
   }
-  if (name.contains('Nambo')) return 'Bogor';
-  if (name.contains('Bekasi') || name.contains('Kampung Bandan')) return 'Cikarang';
+  if (full.contains('Nambo')) return 'Bogor';
+  for (final l in _knownLines) {
+    if (full.contains(l)) return l;
+  }
   return null;
 }
 
@@ -72,7 +78,7 @@ Future<void> main() async {
       if (n == null) continue;
       final nt = (n['tags'] as Map?)?.cast<String, dynamic>() ?? const {};
       if (role.isEmpty && nt['railway'] != 'station' && nt['public_transport'] != 'stop_position') continue;
-      lineStops.add((line: line, lat: n['lat'] as num, lng: n['lon'] as num, name: _clean('${nt['name'] ?? ''}')));
+      lineStops.add((line: line, lat: n['lat'] as num, lng: n['lon'] as num, name: _clean('${nt['name'] ?? ''}').replaceAll('Priuk', 'Priok')));
     }
   }
   stdout.writeln('Relasi jalur: ${routeNames.length} -> ${routeNames.toList()..sort()}');
@@ -81,12 +87,12 @@ Future<void> main() async {
   for (final n in elements.where((e) => e['type'] == 'node')) {
     final tags = (n['tags'] as Map?)?.cast<String, dynamic>() ?? const {};
     if (tags['railway'] != 'station') continue;
-    final name = _clean('${tags['name'] ?? ''}');
+    final name = _clean('${tags['name'] ?? ''}').replaceAll('Priuk', 'Priok');
     if (name.isEmpty) continue;
     final lat = n['lat'] as num, lng = n['lon'] as num;
     final lines = <String>{
       for (final st in lineStops)
-        if (_dist(lat, lng, st.lat, st.lng) < 450 || (st.name == name && _dist(lat, lng, st.lat, st.lng) < 1500)) st.line,
+        if (_dist(lat, lng, st.lat, st.lng) < 120 || (st.name == name && _dist(lat, lng, st.lat, st.lng) < 1500)) st.line,
     };
     if (lines.isEmpty) continue; // bukan stasiun KRL (MRT/LRT, kereta bandara, atau jarak jauh saja)
     final entry = byName.putIfAbsent(name, () => {'name': name, 'lines': <String>{}, 'lat': lat, 'lng': lng});
