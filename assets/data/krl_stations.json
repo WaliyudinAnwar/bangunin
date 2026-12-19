@@ -1,8 +1,795 @@
 {
-  "source": "Sementara: 2 stasiun yang koordinatnya sudah dicek dari Wikipedia. Daftar lengkap dibuat dari OpenStreetMap (ODbL) dengan tool/fetch_krl_stations.dart.",
+  "source": "OpenStreetMap via Overpass API, 2026-12-19T05:01:29.759406Z",
   "attribution": "© kontributor OpenStreetMap",
   "stations": [
-    {"name": "Jatinegara", "lines": ["Bogor", "Cikarang"], "lat": -6.21500, "lng": 106.87028},
-    {"name": "Manggarai", "lines": ["Bogor", "Cikarang"], "lat": -6.20990, "lng": 106.85020}
+    {
+      "name": "Ancol",
+      "lines": [
+        "Tanjung Priok"
+      ],
+      "lat": -6.128115,
+      "lng": 106.8451374
+    },
+    {
+      "name": "Angke",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.1447372,
+      "lng": 106.8007792
+    },
+    {
+      "name": "BNI City",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2015938,
+      "lng": 106.8197174
+    },
+    {
+      "name": "Batu Ceper",
+      "lines": [
+        "Tangerang"
+      ],
+      "lat": -6.1720908,
+      "lng": 106.6653067
+    },
+    {
+      "name": "Bekasi",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2362143,
+      "lng": 106.9987436
+    },
+    {
+      "name": "Bekasi Timur",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2467953,
+      "lng": 107.0181046
+    },
+    {
+      "name": "Bogor",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.5942887,
+      "lng": 106.7907695
+    },
+    {
+      "name": "Bojong Indah",
+      "lines": [
+        "Tangerang"
+      ],
+      "lat": -6.1602195,
+      "lng": 106.7361426
+    },
+    {
+      "name": "Bojonggede",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.4932345,
+      "lng": 106.795025
+    },
+    {
+      "name": "Buaran",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2156064,
+      "lng": 106.92316
+    },
+    {
+      "name": "Cakung",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.219081,
+      "lng": 106.9524791
+    },
+    {
+      "name": "Catang",
+      "lines": [
+        "Merak"
+      ],
+      "lat": -6.2656845,
+      "lng": 106.2678941
+    },
+    {
+      "name": "Cawang",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.2420729,
+      "lng": 106.8586775
+    },
+    {
+      "name": "Cibinong",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.4642482,
+      "lng": 106.8525201
+    },
+    {
+      "name": "Cibitung",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2618245,
+      "lng": 107.0837982
+    },
+    {
+      "name": "Cicayur",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.329683,
+      "lng": 106.6189713
+    },
+    {
+      "name": "Cikarang",
+      "lines": [
+        "Cikarang",
+        "Jatiluhur",
+        "Walahar"
+      ],
+      "lat": -6.2551937,
+      "lng": 107.1451732
+    },
+    {
+      "name": "Cikeusal",
+      "lines": [
+        "Merak"
+      ],
+      "lat": -6.2170575,
+      "lng": 106.2446148
+    },
+    {
+      "name": "Cikini",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.1985168,
+      "lng": 106.8412425
+    },
+    {
+      "name": "Cilebut",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.5307239,
+      "lng": 106.8006884
+    },
+    {
+      "name": "Cilegon",
+      "lines": [
+        "Merak"
+      ],
+      "lat": -6.0197309,
+      "lng": 106.053105
+    },
+    {
+      "name": "Cilejit",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.3542652,
+      "lng": 106.5096432
+    },
+    {
+      "name": "Cisauk",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.3244445,
+      "lng": 106.6416257
+    },
+    {
+      "name": "Citayam",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.4488237,
+      "lng": 106.8023619
+    },
+    {
+      "name": "Citeras",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.3350582,
+      "lng": 106.3326694
+    },
+    {
+      "name": "Daru",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.3379704,
+      "lng": 106.4925632
+    },
+    {
+      "name": "Depok",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.4048263,
+      "lng": 106.8170842
+    },
+    {
+      "name": "Depok Baru",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.3911293,
+      "lng": 106.8216412
+    },
+    {
+      "name": "Duren Kalibata",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.2552012,
+      "lng": 106.8551672
+    },
+    {
+      "name": "Duri",
+      "lines": [
+        "Cikarang",
+        "Tangerang"
+      ],
+      "lat": -6.1552764,
+      "lng": 106.8012968
+    },
+    {
+      "name": "Gang Sentiong",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.1860379,
+      "lng": 106.850763
+    },
+    {
+      "name": "Gondangdia",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.1859109,
+      "lng": 106.8325657
+    },
+    {
+      "name": "Grogol",
+      "lines": [
+        "Tangerang"
+      ],
+      "lat": -6.1621169,
+      "lng": 106.7891124
+    },
+    {
+      "name": "Jakarta International Stadium",
+      "lines": [
+        "Tanjung Priok"
+      ],
+      "lat": -6.1228211,
+      "lng": 106.8613596
+    },
+    {
+      "name": "Jakarta Kota",
+      "lines": [
+        "Bogor",
+        "Tanjung Priok"
+      ],
+      "lat": -6.1375828,
+      "lng": 106.8146203
+    },
+    {
+      "name": "Jambu Baru",
+      "lines": [
+        "Merak"
+      ],
+      "lat": -6.3029978,
+      "lng": 106.2604854
+    },
+    {
+      "name": "Jatake",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.3349941,
+      "lng": 106.6066128
+    },
+    {
+      "name": "Jatinegara",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2149252,
+      "lng": 106.8703394
+    },
+    {
+      "name": "Jayakarta",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.1413393,
+      "lng": 106.8230844
+    },
+    {
+      "name": "Juanda",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.1666746,
+      "lng": 106.8304609
+    },
+    {
+      "name": "Jurangmangu",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.288582,
+      "lng": 106.7291463
+    },
+    {
+      "name": "Kalideres",
+      "lines": [
+        "Tangerang"
+      ],
+      "lat": -6.1659768,
+      "lng": 106.7037221
+    },
+    {
+      "name": "Kampung Bandan",
+      "lines": [
+        "Cikarang",
+        "Tanjung Priok"
+      ],
+      "lat": -6.1327023,
+      "lng": 106.8284875
+    },
+    {
+      "name": "Karangantu",
+      "lines": [
+        "Merak"
+      ],
+      "lat": -6.0391664,
+      "lng": 106.1619836
+    },
+    {
+      "name": "Karawang",
+      "lines": [
+        "Jatiluhur",
+        "Walahar"
+      ],
+      "lat": -6.3050826,
+      "lng": 107.3002592
+    },
+    {
+      "name": "Kebayoran",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.23723,
+      "lng": 106.7825345
+    },
+    {
+      "name": "Kedunggedeh",
+      "lines": [
+        "Jatiluhur",
+        "Walahar"
+      ],
+      "lat": -6.2699184,
+      "lng": 107.2611531
+    },
+    {
+      "name": "Kemayoran",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.1616778,
+      "lng": 106.8415198
+    },
+    {
+      "name": "Klari",
+      "lines": [
+        "Jatiluhur",
+        "Walahar"
+      ],
+      "lat": -6.349852,
+      "lng": 107.3453729
+    },
+    {
+      "name": "Klender",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2133188,
+      "lng": 106.8994133
+    },
+    {
+      "name": "Klender Baru",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2176591,
+      "lng": 106.9401833
+    },
+    {
+      "name": "Kosambi",
+      "lines": [
+        "Jatiluhur",
+        "Walahar"
+      ],
+      "lat": -6.3690828,
+      "lng": 107.3747867
+    },
+    {
+      "name": "Kramat",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.1935656,
+      "lng": 106.8564502
+    },
+    {
+      "name": "Kranji",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2245133,
+      "lng": 106.9798267
+    },
+    {
+      "name": "Krenceng",
+      "lines": [
+        "Merak"
+      ],
+      "lat": -6.0098243,
+      "lng": 106.0231173
+    },
+    {
+      "name": "Lemahabang",
+      "lines": [
+        "Jatiluhur",
+        "Walahar"
+      ],
+      "lat": -6.2706844,
+      "lng": 107.179632
+    },
+    {
+      "name": "Lenteng Agung",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.3303079,
+      "lng": 106.8346791
+    },
+    {
+      "name": "Maja",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.332503,
+      "lng": 106.3964794
+    },
+    {
+      "name": "Mangga Besar",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.1497974,
+      "lng": 106.826994
+    },
+    {
+      "name": "Manggarai",
+      "lines": [
+        "Bogor",
+        "Cikarang"
+      ],
+      "lat": -6.2101704,
+      "lng": 106.849935
+    },
+    {
+      "name": "Matraman",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2125672,
+      "lng": 106.8597528
+    },
+    {
+      "name": "Merak",
+      "lines": [
+        "Merak"
+      ],
+      "lat": -5.9302409,
+      "lng": 105.9967938
+    },
+    {
+      "name": "Metland Telagamurni",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2574741,
+      "lng": 107.111227
+    },
+    {
+      "name": "Nambo",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.466282,
+      "lng": 106.906269
+    },
+    {
+      "name": "Palmerah",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.2079197,
+      "lng": 106.7972321
+    },
+    {
+      "name": "Parungpanjang",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.3443444,
+      "lng": 106.5698462
+    },
+    {
+      "name": "Pasar Minggu",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.2833322,
+      "lng": 106.8448558
+    },
+    {
+      "name": "Pasar Minggu Baru",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.262798,
+      "lng": 106.8517957
+    },
+    {
+      "name": "Pasar Senen",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.1744233,
+      "lng": 106.8445744
+    },
+    {
+      "name": "Pesing",
+      "lines": [
+        "Tangerang"
+      ],
+      "lat": -6.161249,
+      "lng": 106.7718564
+    },
+    {
+      "name": "Pondok Cina",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.3690593,
+      "lng": 106.8320844
+    },
+    {
+      "name": "Pondok Jati",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2091242,
+      "lng": 106.8623419
+    },
+    {
+      "name": "Pondok Ranji",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.2766831,
+      "lng": 106.7446926
+    },
+    {
+      "name": "Poris",
+      "lines": [
+        "Tangerang"
+      ],
+      "lat": -6.1697346,
+      "lng": 106.6807523
+    },
+    {
+      "name": "Rajawali",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.1450868,
+      "lng": 106.8368127
+    },
+    {
+      "name": "Rangkasbitung",
+      "lines": [
+        "Merak",
+        "Rangkasbitung"
+      ],
+      "lat": -6.3527788,
+      "lng": 106.2515252
+    },
+    {
+      "name": "Rawa Buaya",
+      "lines": [
+        "Tangerang"
+      ],
+      "lat": -6.1627437,
+      "lng": 106.7227543
+    },
+    {
+      "name": "Rawa Buntu",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.314884,
+      "lng": 106.6761518
+    },
+    {
+      "name": "Sawah Besar",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.1606672,
+      "lng": 106.8276428
+    },
+    {
+      "name": "Serang",
+      "lines": [
+        "Merak"
+      ],
+      "lat": -6.112294,
+      "lng": 106.1586822
+    },
+    {
+      "name": "Serpong",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.3201527,
+      "lng": 106.6655836
+    },
+    {
+      "name": "Sudimara",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.2968441,
+      "lng": 106.7126471
+    },
+    {
+      "name": "Sudirman",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2024081,
+      "lng": 106.8234493
+    },
+    {
+      "name": "Taman Kota",
+      "lines": [
+        "Tangerang"
+      ],
+      "lat": -6.1586214,
+      "lng": 106.7565787
+    },
+    {
+      "name": "Tambun",
+      "lines": [
+        "Cikarang"
+      ],
+      "lat": -6.2585496,
+      "lng": 107.0558044
+    },
+    {
+      "name": "Tanah Abang",
+      "lines": [
+        "Cikarang",
+        "Rangkasbitung"
+      ],
+      "lat": -6.1845287,
+      "lng": 106.8107892
+    },
+    {
+      "name": "Tanah Tinggi",
+      "lines": [
+        "Tangerang"
+      ],
+      "lat": -6.1752678,
+      "lng": 106.6460554
+    },
+    {
+      "name": "Tangerang",
+      "lines": [
+        "Tangerang"
+      ],
+      "lat": -6.1769591,
+      "lng": 106.6320147
+    },
+    {
+      "name": "Tanjung Barat",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.3080407,
+      "lng": 106.8389492
+    },
+    {
+      "name": "Tanjung Priok",
+      "lines": [
+        "Tanjung Priok"
+      ],
+      "lat": -6.1106914,
+      "lng": 106.8814984
+    },
+    {
+      "name": "Tebet",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.2263977,
+      "lng": 106.8584389
+    },
+    {
+      "name": "Tenjo",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.3273185,
+      "lng": 106.4616586
+    },
+    {
+      "name": "Tigaraksa",
+      "lines": [
+        "Rangkasbitung"
+      ],
+      "lat": -6.328836,
+      "lng": 106.4340596
+    },
+    {
+      "name": "Tonjong Baru",
+      "lines": [
+        "Merak"
+      ],
+      "lat": -6.0312959,
+      "lng": 106.1214599
+    },
+    {
+      "name": "Universitas Indonesia",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.3604315,
+      "lng": 106.831782
+    },
+    {
+      "name": "Universitas Pancasila",
+      "lines": [
+        "Bogor"
+      ],
+      "lat": -6.3393452,
+      "lng": 106.834263
+    },
+    {
+      "name": "Walantaka",
+      "lines": [
+        "Merak"
+      ],
+      "lat": -6.1554826,
+      "lng": 106.2187374
+    }
   ]
 }
