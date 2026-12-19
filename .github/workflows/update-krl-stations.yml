@@ -1,19 +1,23 @@
 name: Perbarui daftar stasiun KRL
+# Mengambil stasiun KRL Jabodetabek dari OpenStreetMap lalu mendorongnya ke branch data/krl-stations.
+# Pengaturan repo tidak mengizinkan Actions membuat PR, jadi hasilnya ditinjau dan digabung manual.
 on:
   workflow_dispatch:
 permissions:
   contents: write
-  pull-requests: write
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dart-lang/setup-dart@v1
-      - run: dart run tool/fetch_krl_stations.dart
-      - uses: peter-evans/create-pull-request@v7
-        with:
-          branch: data/krl-stations
-          title: Perbarui daftar stasiun KRL dari OpenStreetMap
-          commit-message: Perbarui daftar stasiun KRL dari OpenStreetMap
-          body: Dibuat otomatis oleh tool/fetch_krl_stations.dart. Data © kontributor OpenStreetMap (ODbL).
+      - name: Ambil data dari Overpass
+        run: dart run tool/fetch_krl_stations.dart
+      - name: Dorong ke branch data/krl-stations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B data/krl-stations
+          git add assets/data/krl_stations.json
+          git commit -m "Perbarui daftar stasiun KRL dari OpenStreetMap" || echo "Tidak ada perubahan"
+          git push -f origin data/krl-stations
