@@ -3,25 +3,41 @@
 // Jalur tiap stasiun diambil dari relasi route=train dengan operator KAI Commuter.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 const _endpoint = 'https://overpass-api.de/api/interpreter';
-const _query = r'''
-[out:json][timeout:120];
-area["name"="Jawa"]["place"="island"]->.java;
+// Wilayah Jabodetabek + Banten (Rangkasbitung, Merak). Commuter Line di Jawa Timur/Jogja tidak ikut.
+const _bbox = '-6.95,105.85,-5.85,107.40';
+const _query = '''
+[out:json][timeout:180];
 (
-  relation["route"="train"]["operator"~"KAI Commuter|Kereta Commuter Indonesia|KCI"](area.java);
+  relation["route"="train"]["operator"~"KAI Commuter|Kereta Commuter Indonesia|KCI"]($_bbox);
+  relation["route"="train"]["network"~"KRL|Commuter"]($_bbox);
 )->.routes;
-node(r.routes:"stop")->.stops;
-.routes out tags;
-.stops out body;
+.routes out body;
+node(r.routes)->.members;
+.members out body;
+node["railway"="station"]["station"!~"subway|light_rail|monorail"]($_bbox);
+out body;
 ''';
 
-String _lineOf(Map<String, dynamic> tags) {
-  final name = '${tags['name'] ?? ''} ${tags['ref'] ?? ''}';
-  for (final l in ['Bogor', 'Cikarang', 'Rangkasbitung', 'Tangerang', 'Tanjung Priok']) {
+const _knownLines = ['Bogor', 'Cikarang', 'Rangkasbitung', 'Tangerang', 'Tanjung Priok', 'Merak'];
+
+String? _lineOf(Map<String, dynamic> tags) {
+  final name = '${tags['name'] ?? ''} ${tags['ref'] ?? ''} ${tags['from'] ?? ''} ${tags['to'] ?? ''}';
+  for (final l in _knownLines) {
     if (name.contains(l)) return l;
   }
-  return (tags['ref'] ?? tags['name'] ?? 'Lainnya').toString();
+  if (name.contains('Nambo')) return 'Bogor';
+  if (name.contains('Bekasi') || name.contains('Kampung Bandan')) return 'Cikarang';
+  return null;
+}
+
+double _dist(num lat1, num lng1, num lat2, num lng2) {
+  const k = 111320.0;
+  final dx = (lng1 - lng2) * k * math.cos(lat1 * math.pi / 180);
+  final dy = (lat1 - lat2) * k;
+  return math.sqrt(dx * dx + dy * dy);
 }
 
 String _clean(String n) => n.replaceFirst(RegExp(r'^(Stasiun|Station)\s+', caseSensitive: false), '').trim();
@@ -39,23 +55,42 @@ Future<void> main() async {
   final data = jsonDecode(await res.transform(utf8.decoder).join()) as Map<String, dynamic>;
   final elements = (data['elements'] as List).cast<Map<String, dynamic>>();
 
-  final linesByNode = <int, Set<String>>{};
+  final nodes = {for (final n in elements.where((e) => e['type'] == 'node')) n['id'] as int: n};
+
+  // Titik berhenti tiap jalur (anggota relasi dengan peran stop/platform, atau node stasiun).
+  final lineStops = <({String line, num lat, num lng, String name})>[];
+  final routeNames = <String>{};
   for (final r in elements.where((e) => e['type'] == 'relation')) {
-    final line = _lineOf((r['tags'] as Map).cast<String, dynamic>());
+    final tags = (r['tags'] as Map).cast<String, dynamic>();
+    routeNames.add('${tags['name']}');
+    final line = _lineOf(tags);
+    if (line == null) continue;
     for (final m in (r['members'] as List? ?? const []).cast<Map<String, dynamic>>()) {
-      if (m['type'] == 'node' && '${m['role']}'.startsWith('stop')) {
-        linesByNode.putIfAbsent(m['ref'] as int, () => {}).add(line);
-      }
+      final role = '${m['role']}';
+      if (m['type'] != 'node' || !(role.startsWith('stop') || role.startsWith('platform') || role.isEmpty)) continue;
+      final n = nodes[m['ref']];
+      if (n == null) continue;
+      final nt = (n['tags'] as Map?)?.cast<String, dynamic>() ?? const {};
+      if (role.isEmpty && nt['railway'] != 'station' && nt['public_transport'] != 'stop_position') continue;
+      lineStops.add((line: line, lat: n['lat'] as num, lng: n['lon'] as num, name: _clean('${nt['name'] ?? ''}')));
     }
   }
+  stdout.writeln('Relasi jalur: ${routeNames.length} -> ${routeNames.toList()..sort()}');
 
   final byName = <String, Map<String, dynamic>>{};
   for (final n in elements.where((e) => e['type'] == 'node')) {
     final tags = (n['tags'] as Map?)?.cast<String, dynamic>() ?? const {};
+    if (tags['railway'] != 'station') continue;
     final name = _clean('${tags['name'] ?? ''}');
     if (name.isEmpty) continue;
-    final entry = byName.putIfAbsent(name, () => {'name': name, 'lines': <String>{}, 'lat': n['lat'], 'lng': n['lon']});
-    (entry['lines'] as Set<String>).addAll(linesByNode[n['id']] ?? const {});
+    final lat = n['lat'] as num, lng = n['lon'] as num;
+    final lines = <String>{
+      for (final st in lineStops)
+        if (_dist(lat, lng, st.lat, st.lng) < 450 || (st.name == name && _dist(lat, lng, st.lat, st.lng) < 1500)) st.line,
+    };
+    if (lines.isEmpty) continue; // bukan stasiun KRL (MRT/LRT, kereta bandara, atau jarak jauh saja)
+    final entry = byName.putIfAbsent(name, () => {'name': name, 'lines': <String>{}, 'lat': lat, 'lng': lng});
+    (entry['lines'] as Set<String>).addAll(lines);
   }
 
   final stations = byName.values
@@ -70,5 +105,18 @@ Future<void> main() async {
   });
   File('assets/data/krl_stations.json').writeAsStringSync('$out\n');
   stdout.writeln('${stations.length} stasiun ditulis ke assets/data/krl_stations.json');
+  final perLine = <String, int>{};
+  for (final st in stations) {
+    for (final l in st['lines'] as List) {
+      perLine[l as String] = (perLine[l] ?? 0) + 1;
+    }
+  }
+  stdout.writeln('Per jalur: $perLine');
+  final names = {for (final st in stations) st['name']};
+  const mustHave = ['Bogor', 'Jakarta Kota', 'Jatinegara', 'Manggarai', 'Tanah Abang', 'Rangkasbitung', 'Tangerang', 'Cikarang', 'Tanjung Priok', 'Duri', 'Bekasi', 'Depok', 'Sudirman', 'Pasar Minggu'];
+  final missing = mustHave.where((n) => !names.contains(n)).toList();
+  stdout.writeln(missing.isEmpty ? 'Stasiun utama lengkap.' : 'STASIUN UTAMA HILANG: $missing');
+  stdout.writeln('Semua nama: ${names.join(', ')}');
+  if (missing.isNotEmpty || stations.length < 60) exitCode = 2;
   client.close();
 }
